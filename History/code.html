@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#b0c6ff",
+                        "on-tertiary-fixed": "#0f0069",
+                        "tertiary-fixed": "#e2dfff",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#3323cc",
+                        "secondary-fixed-dim": "#3edae3",
+                        "on-primary-fixed": "#001945",
+                        "secondary-container": "#61f4fd",
+                        "tertiary-fixed-dim": "#c3c0ff",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface-variant": "#43474f",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c6d1",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#737780",
+                        "primary": "#001c4a",
+                        "on-background": "#191c1e",
+                        "secondary-fixed": "#6bf6ff",
+                        "primary-fixed": "#d9e2ff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#928fff",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#004f53",
+                        "primary-container": "#002f74",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "on-secondary-fixed": "#002022",
+                        "background": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eceef0",
+                        "on-primary-container": "#6a99ff",
+                        "surface-tint": "#215abd",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-container": "#006e73",
+                        "secondary": "#00696e",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#1f00ad",
+                        "on-primary-fixed-variant": "#00429b",
+                        "tertiary": "#100071"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-50">
+<div class="bg-slate-50 dark:bg-slate-900 rounded-xl h-[calc(100vh-2rem)] w-64 shadow-xl shadow-slate-200/50 dark:shadow-none flex flex-col p-6">
+<div class="mb-10">
+<h1 class="text-xl font-bold text-[#001c4a] dark:text-white tracking-tighter">Edubot-RAG</h1>
+<p class="text-xs text-secondary font-medium tracking-wider">Akademik Rehber</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Nav Item 1 -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-[#001c4a] dark:text-slate-400 font-inter tracking-tight font-medium text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-300 rounded-lg group" href="../Overview/code.html">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform" data-icon="dashboard">dashboard</span>
+<span>Özet</span>
+</a>
+<!-- Nav Item 2 -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-[#001c4a] dark:text-slate-400 font-inter tracking-tight font-medium text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-300 rounded-lg group" href="../code.html">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform" data-icon="analytics">analytics</span>
+<span>Performans Analizi</span>
+</a>
+<!-- Nav Item 3 -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-[#001c4a] dark:text-slate-400 font-inter tracking-tight font-medium text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-300 rounded-lg group" href="../Chat/code.html">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform" data-icon="smart_toy">smart_toy</span>
+<span>Edubot Sohbet</span>
+</a>
+<!-- Nav Item 4 (ACTIVE) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-[#00696e] shadow-sm rounded-lg font-semibold font-inter tracking-tight text-sm transition-all duration-300" href="../History/code.html">
+<span class="material-symbols-outlined" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<span>Çalışma Geçmişi</span>
+</a>
+</nav>
+<button class="mt-4 mb-8 py-3 px-4 bg-primary text-white rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity active:scale-95">
+                Yeni Analiz Başlat
+            </button>
+<div class="pt-6 border-t border-slate-200/50 space-y-2">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-[#001c4a] font-medium text-sm transition-all" href="#settings">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Ayarlar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-error hover:opacity-80 font-medium text-sm transition-all" href="#logout">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Çıkış Yap</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="flex justify-between items-center w-[calc(100%-18rem)] px-8 py-4 sticky top-0 z-40 ml-72 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-black tracking-tight text-[#001c4a] dark:text-white">Çalışma Geçmişi</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-secondary w-64 transition-all" placeholder="Kaynaklarda ara..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity cursor-pointer active:scale-95" data-icon="notifications">notifications</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+<div class="text-right hidden lg:block">
+<p class="text-sm font-bold text-primary">Erkan Kocaman</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Bilgisayar Öğretmeni</p>
+</div>
+<img alt="Kullanıcı Hesabı" class="w-10 h-10 rounded-full object-cover ring-2 ring-secondary/10" data-alt="portrait of a young smiling man in casual attire against a neutral soft-lit studio background" src="https://avatars.githubusercontent.com/u/55956112?v=4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-72 p-8 pt-4">
+<!-- Header Section -->
+<section class="mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="text-secondary font-bold tracking-widest text-xs uppercase">Arşiv ve Kaynaklar</span>
+<h3 class="text-4xl font-extrabold text-primary tracking-tight mt-2">Materyal Yönetimi</h3>
+<p class="text-on-surface-variant mt-2 max-w-xl leading-relaxed">
+                        Yapay zeka tarafından analiz edilmiş geçmiş oturumlarınız ve size özel kürate edilmiş akademik kaynaklar.
+                    </p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 bg-surface-container-lowest shadow-sm rounded-lg text-sm font-semibold text-primary hover:bg-surface-container flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+                        Filtrele
+                    </button>
+<button class="px-5 py-2.5 bg-surface-container-lowest shadow-sm rounded-lg text-sm font-semibold text-primary hover:bg-surface-container flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+                        Dışa Aktar
+                    </button>
+</div>
+</div>
+</section>
+<section class="mb-12">
+<div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-6">
+<div class="rounded-3xl bg-white p-6 shadow-sm border border-slate-200/50">
+<div class="flex items-center justify-between gap-4 mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="sync">sync</span>
+<div>
+<p class="text-xs uppercase tracking-[0.24em] text-on-surface-variant font-bold">Bağlantı Durumu</p>
+<h5 id="backendStatus" class="text-sm font-semibold text-primary">Bağlanıyor...</h5>
+</div>
+</div>
+<button id="refreshDataBtn" class="px-4 py-2 text-xs font-bold uppercase rounded-full bg-surface-container-low hover:bg-surface-container transition">Yenile</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="rounded-2xl bg-surface-container-low p-4">
+<p class="text-xs uppercase tracking-[0.22em] text-on-surface-variant font-semibold mb-3">Önerilen Materyaller</p>
+<ul id="materialsList" class="space-y-3 text-sm text-on-surface-variant">
+<li class="text-sm font-medium text-primary">Yükleniyor...</li>
+</ul>
+</div>
+<div class="rounded-2xl bg-surface-container-low p-4">
+<p class="text-xs uppercase tracking-[0.22em] text-on-surface-variant font-semibold mb-3">Hızlı Sorular</p>
+<ul id="quickQuestionsList" class="space-y-3 text-sm text-on-surface-variant">
+<li class="text-sm font-medium text-primary">Yükleniyor...</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="rounded-3xl bg-surface-container-low p-6 shadow-sm border border-slate-200/50">
+<h4 class="text-xl font-bold text-primary tracking-tight mb-3">Veri Tabanlı Analiz</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Backend’den canlı olarak çekilen materyaller ve hızlı soru önerileri, dashboard’unuzun RAG entegrasyonunu güçlendirir.</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Önceki Analizler -->
+<section class="mb-12">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_stories">auto_stories</span>
+<h4 class="text-xl font-bold text-primary tracking-tight">Son Analizler</h4>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Large Highlight Card -->
+<div class="md:col-span-2 row-span-2 bg-gradient-to-br from-primary to-[#003580] rounded-xl p-8 text-white flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl" data-icon="psychology">psychology</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-secondary px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">En Son</span>
+<span class="text-slate-300 text-xs font-medium">12 Haz 2024</span>
+</div>
+<h5 class="text-2xl font-bold leading-tight mb-2">Modern Makroekonomi Teorileri ve Uygulamaları</h5>
+<p class="text-slate-300 text-sm leading-relaxed max-w-sm">6 sayfalık PDF analizi ve 45 dakikalık video içeriği sentezlendi. %92 anlama oranı hedeflendi.</p>
+</div>
+<div class="relative z-10 pt-6">
+<button class="bg-white text-primary px-6 py-2.5 rounded-lg font-bold text-sm hover:bg-slate-100 transition-colors active:scale-95">Analize Devam Et</button>
+</div>
+</div>
+<!-- Secondary History Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="article">article</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-bold">10 HAZ</span>
+</div>
+<h6 class="font-bold text-primary mb-2 line-clamp-2">Kuantum Hesaplama Temelleri</h6>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-xs" data-icon="timer">timer</span>
+<span>18 Dakika</span>
+</div>
+<button class="w-full py-2 text-xs font-bold text-secondary border border-secondary/20 rounded-lg hover:bg-secondary/5 transition-colors">Detayları Gör</button>
+</div>
+<!-- Secondary History Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="video_library">video_library</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-bold">08 HAZ</span>
+</div>
+<h6 class="font-bold text-primary mb-2 line-clamp-2">Python ile Veri Bilimi Giriş</h6>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-xs" data-icon="check_circle">check_circle</span>
+<span>Tamamlandı</span>
+</div>
+<button class="w-full py-2 text-xs font-bold text-secondary border border-secondary/20 rounded-lg hover:bg-secondary/5 transition-colors">Detayları Gör</button>
+</div>
+<!-- Secondary History Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-bold">05 HAZ</span>
+</div>
+<h6 class="font-bold text-primary mb-2 line-clamp-2">Sürdürülebilir Enerji Sistemleri</h6>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-xs" data-icon="analytics">analytics</span>
+<span>Kritik Skor: 8.4</span>
+</div>
+<button class="w-full py-2 text-xs font-bold text-secondary border border-secondary/20 rounded-lg hover:bg-secondary/5 transition-colors">Detayları Gör</button>
+</div>
+<!-- Secondary History Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-bold">01 HAZ</span>
+</div>
+<h6 class="font-bold text-primary mb-2 line-clamp-2">Antropoloji Final Hazırlık</h6>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-xs" data-icon="history">history</span>
+<span>4 Oturum</span>
+</div>
+<button class="w-full py-2 text-xs font-bold text-secondary border border-secondary/20 rounded-lg hover:bg-secondary/5 transition-colors">Detayları Gör</button>
+</div>
+</div>
+</section>
+<!-- Resource Management Grid -->
+<section>
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="grid_view">grid_view</span>
+<h4 class="text-xl font-bold text-primary tracking-tight">Kategorize Edilmiş Kaynaklar</h4>
+</div>
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1.5 text-xs font-bold bg-white text-primary shadow-sm rounded-md">Hepsi</button>
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">PDF</button>
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">Video</button>
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">Makale</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- PDF Resource Card -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 relative">
+<img class="w-full h-full object-cover" data-alt="high-quality scan of a dense academic journal page with charts and professional typography on aged paper" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATamo93ynh7vgSS9vbi-sMM2ud4vzbdFcg-yYDb-HKc2uYcYU1Nagl3F6S4wH2M1bmQAbwJ_K2AAuJU5ucTfz-ydAr9mFIBEhtnb6RsZ6Z3AN3GYPiZjZ2AnnF7CzbqZsQpZ3vK7Y8zetX0tO5CXRP3aEqS0xAqv5pZaKDuj8OgP25D355VKI3lyxzNIOZLJuT-BIf724eK5gskHqGxvq1ZR3cFaebZz94MwVY-CXshZav6L1CWHjnCYDeoC-mMgigJD3bmjqAUTQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-4 flex items-center gap-2">
+<span class="bg-red-500 text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase">PDF</span>
+<span class="text-white text-[10px] font-medium">2.4 MB</span>
+</div>
+</div>
+<div class="p-6">
+<h6 class="font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors">Derin Öğrenme Algoritmaları 2024 İncelemesi</h6>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed line-clamp-2">Yapay sinir ağlarının son beş yıldaki gelişimi ve transformer mimarilerinin etkisi üzerine kapsamlı analiz.</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-300"></div>
+</div>
+<button class="text-secondary flex items-center gap-1 text-sm font-bold group">
+                                İndir <span class="material-symbols-outlined text-sm group-hover:translate-y-0.5 transition-transform" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Video Resource Card -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 relative">
+<img class="w-full h-full object-cover" data-alt="vibrant educational video thumbnail showing a digital chalkboard with complex mathematical formulas in glowing teal neon colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvbXKNUCmnylSBH2RzgbVwIjdnMiP_E-1AW8a76Zp_HHeNSgN7wjLaZ7q3_1qby9anJQG-9wqCcp4poRW8-CSj9g-1PEVGr0xQPvtN_2AOowZBZXNSmV828XYkL7fRG0oKrTmk7VM1b2qtzU9T5BMOfrPLGZaWaS6sVLQYN2ZBd_UPeeMqTmVhVOHRe2sLNnALtrUHOrIGnJ03zja3oPuJmKYQ_Xn2ckeBBlndZmlMqijll3GYo8nQFEVXrG9oDx0AsYfQFyTFO6U"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors flex items-center justify-center">
+<div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-3 left-4 flex items-center gap-2">
+<span class="bg-blue-500 text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase">VİDEO</span>
+<span class="text-white text-[10px] font-medium">12:45</span>
+</div>
+</div>
+<div class="p-6">
+<h6 class="font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors">Lineer Cebir: Özvektörlerin Görselleştirilmesi</h6>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed line-clamp-2">Karmaşık vektör uzaylarını 3 boyutlu animasyonlarla anlatan hızlandırılmış eğitim videosu.</p>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">MIT OpenCourseWare</span>
+<button class="text-secondary flex items-center gap-1 text-sm font-bold group">
+                                İzle <span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Article Resource Card -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 relative">
+<img class="w-full h-full object-cover" data-alt="clean minimalist desk setup with a tablet showing a digital article and a cup of coffee in soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHpa3qheNu5nU659_rVAQgDkdDe_R5QEtTGz2s5QVbdc2iLZg4BuAGIkaoA1z16gkkoAv6ohUxCRgS7ggeo1hXhRjxoH_1AGE2IdplQjpqnrmSeAy4y8bXgurcuGqZItBfs5LPFc0fhIkYZ49lLR_2Mg0tJwaV509Qo4-M3CiG1fyiBzt0pT8ha5JCR36JH4jJ-6RRNj646wanSPG3HuK3b4sW_IhYczXsUnz8DwHBt-2JLiznYK6Mae5CRTOpLgLwMcrsPafjxNg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-4 flex items-center gap-2">
+<span class="bg-teal-500 text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase">MAKALE</span>
+<span class="text-white text-[10px] font-medium">6 dk okuma</span>
+</div>
+</div>
+<div class="p-6">
+<h6 class="font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors">Akademik Yazımda Yapay Zeka Etiği</h6>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed line-clamp-2">Üretken yapay zekanın araştırma süreçlerinde kullanımı ve etik sınırlar üzerine güncel bir tartışma.</p>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Nature Research</span>
+<button class="text-secondary flex items-center gap-1 text-sm font-bold group">
+                                Oku <span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- PDF Resource Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 relative">
+<img class="w-full h-full object-cover" data-alt="close-up of neatly handwritten anatomical diagrams and notes in a notebook with clinical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX2Zl_TQBcEN5O0Ac6mVIiMY_fiRS_b6ZhtqdSNbz77sZyvCmh0cdfqIL139lOSPuVB-39F-_jZZ8I0uqxCqlEjnaMgf1j56GRNcL6FaH_ZDl50w6cas9nt_CzKgPfm9pimMUXOzjrfftPaV07uqg3r5Tu9oCm6ZSSHblL6hTTlhGLRIujA7oiRo6J_v8wcIAETT1-fc27k1lpvrhQwKKwgHuLEg1S2wAFXsqkaFWmf_3qN7FIaZcRlUHt9xrlnOigfH6JJxyuCdg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-4 flex items-center gap-2">
+<span class="bg-red-500 text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase">PDF</span>
+<span class="text-white text-[10px] font-medium">1.1 MB</span>
+</div>
+</div>
+<div class="p-6">
+<h6 class="font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors">Biyoloji: Hücre Bölünmesi Ders Notları</h6>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed line-clamp-2">Mitoz ve mayoz bölünme evrelerini içeren özet şemalar ve sınav hazırlık notları.</p>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Kişisel Notlar</span>
+<button class="text-secondary flex items-center gap-1 text-sm font-bold group">
+                                İndir <span class="material-symbols-outlined text-sm group-hover:translate-y-0.5 transition-transform" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Video Resource Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 relative">
+<img class="w-full h-full object-cover" data-alt="cinematic shot of a chemistry laboratory with bubbling flasks and glowing blue liquids in a dark modern setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFpeHzPoCs7gmBgh_Ixq8MtVCFShJNaPHLnAHouWfFEHdcjXP9PKgxcJaSRmoIXvDe_r6vBosGHY0zZrGHLT79zFgQnV4aKm9OrJ7E_Bbj3sAgvR40fiAncEuiipQy3EGhBlNMKDBRzke3_N7bJHptzsL_TrKOzBsDf3PY9kwLWH-90RzIqOtJEoWWJ4_Ead9ZeV1cGobWsk_t_c3cLrB2gMCC7cnkqH09towNAh-jsVEOnscD3FLjkpRX1fW2aD360HN0ZzeJ1uM"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-3 left-4 flex items-center gap-2">
+<span class="bg-blue-500 text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase">VİDEO</span>
+<span class="text-white text-[10px] font-medium">24:10</span>
+</div>
+</div>
+<div class="p-6">
+<h6 class="font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors">Organik Kimya Deneyleri: Esterleşme</h6>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed line-clamp-2">Laboratuvar ortamında esterleşme reaksiyonunun adım adım gösterimi ve reaksiyon mekanizması.</p>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">LabX Pro</span>
+<button class="text-secondary flex items-center gap-1 text-sm font-bold group">
+                                İzle <span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Create New Card (Interactive Empty State Style) -->
+<div class="bg-surface-container-low rounded-xl border-2 border-dashed border-outline-variant/30 flex flex-col items-center justify-center p-8 hover:bg-surface-container transition-colors group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center text-secondary mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</div>
+<span class="font-bold text-primary tracking-tight">Yeni Kaynak Ekle</span>
+<p class="text-on-surface-variant text-xs mt-2 text-center">PDF, video linki veya metin belgesi yükleyerek analizi başlatın.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Only for Home/Dashboard, but shown here for study interaction if needed) -->
+<!-- Suppressed based on logic for details/management screens, but adding as a subtle action if desired -->
+<!-- <div class="fixed bottom-8 right-8">
+        <button class="bg-secondary text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform">
+            <span class="material-symbols-outlined" data-icon="chat">chat</span>
+        </button>
+    </div> -->
+<script>
+    const backendUrl = "http://localhost:4000";
+
+    async function setBackendStatus() {
+        const statusEl = document.getElementById("backendStatus");
+        try {
+            const response = await fetch(`${backendUrl}/api/status`);
+            if (!response.ok) throw new Error("Backend yanıt vermiyor");
+            const data = await response.json();
+            statusEl.textContent = `Çevrimiçi — ${data.application}`;
+            statusEl.classList.remove("text-error");
+            statusEl.classList.add("text-primary");
+        } catch (error) {
+            statusEl.textContent = "Offline — Backend bağlantısı kurulamadı";
+            statusEl.classList.remove("text-primary");
+            statusEl.classList.add("text-error");
+        }
+    }
+
+    async function loadMaterials() {
+        const list = document.getElementById("materialsList");
+        list.innerHTML = "<li class=\"text-sm font-medium text-primary\">Yükleniyor...</li>";
+
+        try {
+            const response = await fetch(`${backendUrl}/api/materials`);
+            if (!response.ok) throw new Error("Materyaller yüklenemedi");
+            const json = await response.json();
+            list.innerHTML = json.materials.map((item) => `
+                <li class="rounded-xl bg-white p-3 shadow-sm border border-slate-200/60">
+                    <p class="font-semibold text-primary">${item.title}</p>
+                    <p class="text-[11px] text-on-surface-variant mt-1">${item.description}</p>
+                    <span class="inline-flex mt-3 items-center gap-1 rounded-full bg-${item.type === 'PDF' ? 'red' : 'blue'}-100 px-2 py-0.5 text-[10px] font-bold uppercase text-${item.type === 'PDF' ? 'red' : 'blue'}-600">${item.tag}</span>
+                </li>
+            `).join("");
+        } catch (error) {
+            list.innerHTML = `<li class="text-sm font-medium text-error">Materyaller yüklenirken hata oluştu.</li>`;
+            console.error(error);
+        }
+    }
+
+    async function loadQuickQuestions() {
+        const list = document.getElementById("quickQuestionsList");
+        list.innerHTML = "<li class=\"text-sm font-medium text-primary\">Yükleniyor...</li>";
+
+        try {
+            const response = await fetch(`${backendUrl}/api/quick-questions`);
+            if (!response.ok) throw new Error("Hızlı sorular yüklenemedi");
+            const json = await response.json();
+            list.innerHTML = json.quickQuestions.map((item) => `
+                <li class="rounded-xl bg-white p-3 shadow-sm border border-slate-200/60">
+                    <p class="font-semibold text-primary">${item.text}</p>
+                </li>
+            `).join("");
+        } catch (error) {
+            list.innerHTML = `<li class="text-sm font-medium text-error">Hızlı sorular yüklenirken hata oluştu.</li>`;
+            console.error(error);
+        }
+    }
+
+    async function refreshData() {
+        await setBackendStatus();
+        await loadMaterials();
+        await loadQuickQuestions();
+    }
+
+    document.getElementById("refreshDataBtn").addEventListener("click", refreshData);
+    window.addEventListener("DOMContentLoaded", refreshData);
+</script>
+</body></html>

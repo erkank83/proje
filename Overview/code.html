@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#b0c6ff",
+                    "on-tertiary-fixed": "#0f0069",
+                    "tertiary-fixed": "#e2dfff",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-fixed-variant": "#3323cc",
+                    "secondary-fixed-dim": "#3edae3",
+                    "on-primary-fixed": "#001945",
+                    "secondary-container": "#61f4fd",
+                    "tertiary-fixed-dim": "#c3c0ff",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-high": "#e6e8ea",
+                    "on-surface-variant": "#43474f",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c3c6d1",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-low": "#f2f4f6",
+                    "outline": "#737780",
+                    "primary": "#001c4a",
+                    "on-background": "#191c1e",
+                    "secondary-fixed": "#6bf6ff",
+                    "primary-fixed": "#d9e2ff",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#928fff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "on-primary-container": "#6a99ff",
+                    "surface-tint": "#215abd",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary-container": "#006e73",
+                    "secondary": "#00696e",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#1f00ad",
+                    "on-primary-fixed-variant": "#00429b",
+                    "tertiary": "#100071"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface selection:bg-secondary-container">
+<!-- SideNavBar Integration -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 bg-slate-50 dark:bg-slate-900 rounded-xl m-4 h-[calc(100vh-2rem)] w-64 shadow-xl shadow-slate-200/50 dark:shadow-none z-50">
+<div class="flex items-center gap-3 px-4 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-[#001c4a] dark:text-white tracking-tighter">Edubot-RAG</h1>
+<p class="text-[10px] font-medium text-slate-500 uppercase tracking-widest">Akademik Rehber</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active Item: Özet -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-[#00696e] shadow-sm rounded-lg font-semibold transition-all duration-300 scale-95 active:scale-90" href="../Overview/code.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter tracking-tight font-medium text-sm">Özet</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-[#001c4a] dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-300" href="../code.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-inter tracking-tight font-medium text-sm">Performans Analizi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-[#001c4a] dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-300" href="../Chat/code.html">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-inter tracking-tight font-medium text-sm">Edubot Sohbet</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-[#001c4a] dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-300" href="../History/code.html">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-inter tracking-tight font-medium text-sm">Çalışma Geçmişi</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold text-sm shadow-lg shadow-primary/20 hover:opacity-90 transition-all active:scale-95">
+                Yeni Analiz Başlat
+            </button>
+<div class="pt-6 border-t border-slate-200/50 space-y-2">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-[#001c4a] font-medium text-sm transition-all" href="#settings">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Ayarlar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-error hover:opacity-80 font-medium text-sm transition-all" href="#logout">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Çıkış Yap</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-72 min-h-screen">
+<!-- TopAppBar Integration -->
+<header class="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-black tracking-tight text-[#001c4a] dark:text-white">Dashboard</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group hidden md:block">
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="search">search</span>
+</div>
+<input class="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm w-64 focus:ring-2 focus:ring-secondary/20 outline-none transition-all" placeholder="Kaynaklarda ara..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+<div class="text-right hidden lg:block">
+<p class="text-sm font-bold text-primary">Erkan Kocaman</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Bilgisayar Öğretmeni</p>
+</div>
+<img alt="Kullanıcı Hesabı" class="w-10 h-10 rounded-full object-cover ring-2 ring-secondary/10" data-alt="portrait of a young smiling man in casual attire against a neutral soft-lit studio background" src="https://avatars.githubusercontent.com/u/55956112?v=4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="px-8 py-8 space-y-8 max-w-7xl mx-auto">
+<!-- Header Welcome -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h3 class="text-4xl font-extrabold tracking-tight text-primary">Merhaba, Erkan 👋</h3>
+<p class="text-on-surface-variant mt-2 text-lg">Bugün akademik hedeflerine %12 daha yakınsın.</p>
+</div>
+<div class="flex gap-3">
+<div class="px-4 py-2 bg-secondary/10 text-secondary rounded-lg flex items-center gap-2 text-sm font-bold">
+<span class="material-symbols-outlined text-lg" data-icon="auto_awesome">auto_awesome</span>
+                        RAG Aktif
+                    </div>
+<div class="px-4 py-2 bg-primary/5 text-primary rounded-lg flex items-center gap-2 text-sm font-bold">
+<span class="material-symbols-outlined text-lg" data-icon="calendar_today">calendar_today</span>
+                        24 Mayıs, 2024
+                    </div>
+</div>
+</section>
+<section class="mb-12">
+<div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-6">
+<div class="rounded-[1.75rem] bg-white/95 backdrop-blur-sm border border-slate-200/70 shadow-2xl shadow-slate-200/15 p-6">
+<div class="flex items-center justify-between gap-4 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-[0.28em] text-on-surface-variant font-semibold">Bağlantı Durumu</p>
+<h5 id="backendStatus" class="text-sm font-semibold text-primary">Bağlanıyor...</h5>
+</div>
+</div>
+<button id="refreshDataBtn" class="px-4 py-2 text-xs font-bold uppercase rounded-full bg-secondary/10 text-secondary hover:bg-secondary/20 transition duration-300 shadow-sm">Yenile</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="rounded-3xl bg-surface-bright p-5 border border-slate-200/60 shadow-sm">
+<p class="text-[10px] uppercase tracking-[0.22em] text-on-surface-variant font-semibold mb-4">Önerilen Materyaller</p>
+<ul id="materialsList" class="space-y-3 text-sm text-on-surface-variant">
+<li class="text-sm font-medium text-primary">Yükleniyor...</li>
+</ul>
+</div>
+<div class="rounded-3xl bg-surface-bright p-5 border border-slate-200/60 shadow-sm">
+<p class="text-[10px] uppercase tracking-[0.22em] text-on-surface-variant font-semibold mb-4">Hızlı Sorular</p>
+<ul id="quickQuestionsList" class="space-y-3 text-sm text-on-surface-variant">
+<li class="text-sm font-medium text-primary">Yükleniyor...</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="rounded-[1.75rem] bg-surface-container-low border border-slate-200/50 shadow-sm p-6">
+<h4 class="text-xl font-bold text-primary tracking-tight mb-3">Veri Tabanlı Analiz</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Backend’den canlı olarak çekilen materyaller ve hızlı soru önerileri, dashboard’unuzun RAG entegrasyonunu güçlendirir.</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Main Analytics Card -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-xl shadow-slate-200/40 relative overflow-hidden flex flex-col justify-between h-full min-h-[400px]">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h4 class="text-xl font-bold text-primary tracking-tight">Haftalık İlerleme</h4>
+<p class="text-on-surface-variant text-sm">Yapay zeka veriye dayalı performans analizi</p>
+</div>
+<select class="bg-surface-container-low border-none rounded-lg text-xs font-bold py-2 px-4 outline-none">
+<option>Son 7 Gün</option>
+<option>Bu Ay</option>
+</select>
+</div>
+<!-- Visualization Placeholder -->
+<div class="flex items-end justify-between h-48 gap-4 px-2">
+<div class="w-full bg-surface-container-low rounded-t-lg relative group h-[40%]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] py-1 px-2 rounded">65%</div>
+</div>
+<div class="w-full bg-surface-container-low rounded-t-lg relative group h-[55%]"></div>
+<div class="w-full bg-secondary/20 rounded-t-lg relative group h-[70%]"></div>
+<div class="w-full bg-secondary/40 rounded-t-lg relative group h-[60%]"></div>
+<div class="w-full bg-secondary/60 rounded-t-lg relative group h-[85%]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] py-1 px-2 rounded">92%</div>
+</div>
+<div class="w-full bg-secondary rounded-t-lg relative group h-[75%]"></div>
+<div class="w-full bg-primary/10 rounded-t-lg relative group h-[45%]"></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">
+<span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+</div>
+<!-- LLM Tip Section -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="bg-primary text-white rounded-xl p-8 flex-1 relative overflow-hidden">
+<div class="relative z-10">
+<div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-white" data-icon="tips_and_updates" style="font-variation-settings: 'FILL' 1;">tips_and_updates</span>
+</div>
+<h4 class="text-xl font-bold mb-4">Günün LLM Tavsiyesi</h4>
+<p class="text-blue-100/80 leading-relaxed italic">
+                                "Veri Yapıları sınavına hazırlanırken, B-Ağaçları kavramını 'Kütüphane Raf Düzeni' analojisiyle eşleştirerek çalışman hatırlama oranını %35 artırabilir."
+                            </p>
+<button class="mt-8 text-sm font-bold flex items-center gap-2 text-secondary-fixed">
+                                Kaynakları İncele <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="absolute bottom-0 right-0 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="psychology">psychology</span>
+</div>
+</div>
+<!-- Mini Stat Card -->
+<div class="bg-secondary-container text-on-secondary-container rounded-xl p-6 flex items-center justify-between">
+<div>
+<p class="text-xs font-bold uppercase tracking-wider opacity-70">Focus Skoru</p>
+<h5 class="text-3xl font-black mt-1">88<span class="text-lg opacity-60">/100</span></h5>
+</div>
+<div class="w-16 h-16 rounded-full border-4 border-white/30 border-t-white flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+</div>
+</div>
+<!-- Upcoming Targets -->
+<div class="md:col-span-6 bg-surface-container-low rounded-xl p-8">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-lg font-bold text-primary">Yaklaşan Hedefler</h4>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="space-y-4">
+<div class="bg-white p-4 rounded-lg flex items-center gap-4 group hover:shadow-md transition-all">
+<div class="w-10 h-10 rounded bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Algoritmalar: Dinamik Programlama</p>
+<p class="text-xs text-on-surface-variant">Yarın, 14:00 • Orta Seviye</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="check_circle">check_circle</span>
+</div>
+<div class="bg-white p-4 rounded-lg flex items-center gap-4 group hover:shadow-md transition-all">
+<div class="w-10 h-10 rounded bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Yapay Zeka Lab Raporu</p>
+<p class="text-xs text-on-surface-variant">27 Mayıs • Kritik</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="check_circle">check_circle</span>
+</div>
+<div class="bg-white p-4 rounded-lg flex items-center gap-4 group hover:shadow-md transition-all">
+<div class="w-10 h-10 rounded bg-teal-100 text-teal-600 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Akademik İngilizce Makale Özeti</p>
+<p class="text-xs text-on-surface-variant">28 Mayıs • RAG Destekli</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+</div>
+<!-- RAG Performance Summary -->
+<div class="md:col-span-6 grid grid-cols-2 gap-4">
+<div class="bg-white rounded-xl p-6 border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary text-3xl mb-4" data-icon="database">database</span>
+<h5 class="text-sm font-bold text-on-surface-variant">İşlenen Kaynaklar</h5>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="text-3xl font-black text-primary">142</span>
+<span class="text-xs font-bold text-secondary text-green-600">+8 yeni</span>
+</div>
+<div class="mt-4 w-full bg-surface-container-low h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[65%]"></div>
+</div>
+</div>
+<div class="bg-white rounded-xl p-6 border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-3xl mb-4" data-icon="history_edu">history_edu</span>
+<h5 class="text-sm font-bold text-on-surface-variant">Doğruluk Oranı</h5>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="text-3xl font-black text-primary">%94</span>
+<span class="text-xs font-bold text-secondary">Stabil</span>
+</div>
+<div class="mt-4 w-full bg-surface-container-low h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[94%]"></div>
+</div>
+</div>
+<div class="col-span-2 bg-gradient-to-br from-primary to-primary-container rounded-xl p-6 text-white relative overflow-hidden group">
+<div class="relative z-10 flex items-center justify-between">
+<div>
+<h4 class="font-bold text-lg">Haftalık Rapor Hazır</h4>
+<p class="text-xs text-blue-100/70 mt-1">LLM tarafından oluşturulan 12 sayfalık derinlemesine analiz.</p>
+</div>
+<button class="bg-secondary text-white px-6 py-3 rounded-lg text-sm font-bold hover:scale-105 transition-transform active:scale-95 shadow-lg shadow-black/20">
+                                Raporu İndir
+                            </button>
+</div>
+<!-- Background Pattern -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 blur-xl"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-secondary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group z-50">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-12 transition-transform" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<div class="absolute right-16 bg-primary text-white text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none font-bold">
+            Edubot ile konuş
+        </div>
+</button>
+<script>
+    const backendUrl = "http://localhost:4000";
+
+    async function setBackendStatus() {
+        const statusEl = document.getElementById("backendStatus");
+        try {
+            const response = await fetch(`${backendUrl}/api/status`);
+            if (!response.ok) throw new Error("Backend yanıt vermiyor");
+            const data = await response.json();
+            statusEl.textContent = `Çevrimiçi — ${data.application}`;
+            statusEl.classList.remove("text-error");
+            statusEl.classList.add("text-primary");
+        } catch (error) {
+            statusEl.textContent = "Offline — Backend bağlantısı kurulamadı";
+            statusEl.classList.remove("text-primary");
+            statusEl.classList.add("text-error");
+            console.error(error);
+        }
+    }
+
+    async function loadMaterials() {
+        const list = document.getElementById("materialsList");
+        list.innerHTML = "<li class=\"text-sm font-medium text-primary\">Yükleniyor...</li>";
+
+        try {
+            const response = await fetch(`${backendUrl}/api/materials`);
+            if (!response.ok) throw new Error("Materyaller yüklenemedi");
+            const json = await response.json();
+            list.innerHTML = json.materials.map((item) => `
+                <li class="rounded-xl bg-white p-3 shadow-sm border border-slate-200/60">
+                    <p class="font-semibold text-primary">${item.title}</p>
+                    <p class="text-[11px] text-on-surface-variant mt-1">${item.description}</p>
+                    <span class="inline-flex mt-3 items-center gap-1 rounded-full ${item.type === 'PDF' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'} px-2 py-0.5 text-[10px] font-bold uppercase">${item.tag}</span>
+                </li>
+            `).join("");
+        } catch (error) {
+            list.innerHTML = `<li class="text-sm font-medium text-error">Materyaller yüklenirken hata oluştu.</li>`;
+            console.error(error);
+        }
+    }
+
+    async function loadQuickQuestions() {
+        const list = document.getElementById("quickQuestionsList");
+        list.innerHTML = "<li class=\"text-sm font-medium text-primary\">Yükleniyor...</li>";
+
+        try {
+            const response = await fetch(`${backendUrl}/api/quick-questions`);
+            if (!response.ok) throw new Error("Hızlı sorular yüklenemedi");
+            const json = await response.json();
+            list.innerHTML = json.quickQuestions.map((item) => `
+                <li class="rounded-xl bg-white p-3 shadow-sm border border-slate-200/60">
+                    <p class="font-semibold text-primary">${item.text}</p>
+                </li>
+            `).join("");
+        } catch (error) {
+            list.innerHTML = `<li class="text-sm font-medium text-error">Hızlı sorular yüklenirken hata oluştu.</li>`;
+            console.error(error);
+        }
+    }
+
+    async function refreshData() {
+        await setBackendStatus();
+        await loadMaterials();
+        await loadQuickQuestions();
+    }
+
+    document.getElementById("refreshDataBtn").addEventListener("click", refreshData);
+    window.addEventListener("DOMContentLoaded", refreshData);
+</script>
+<script>
+    const backendUrl = "http://localhost:4000";
+
+    async function setBackendStatus() {
+        const statusEl = document.getElementById("backendStatus");
+        try {
+            const response = await fetch(`${backendUrl}/api/status`);
+            if (!response.ok) throw new Error("Backend yanıt vermiyor");
+            const data = await response.json();
+            statusEl.textContent = `Çevrimiçi — ${data.application}`;
+            statusEl.classList.remove("text-error");
+            statusEl.classList.add("text-primary");
+        } catch (error) {
+            statusEl.textContent = "Offline — Backend bağlantısı kurulamadı";
+            statusEl.classList.remove("text-primary");
+            statusEl.classList.add("text-error");
+            console.error(error);
+        }
+    }
+
+    async function loadMaterials() {
+        const list = document.getElementById("materialsList");
+        list.innerHTML = "<li class=\"text-sm font-medium text-primary\">Yükleniyor...</li>";
+
+        try {
+            const response = await fetch(`${backendUrl}/api/materials`);
+            if (!response.ok) throw new Error("Materyaller yüklenemedi");
+            const json = await response.json();
+            list.innerHTML = json.materials.map((item) => `
+                <li class="rounded-xl bg-white p-3 shadow-sm border border-slate-200/60">
+                    <p class="font-semibold text-primary">${item.title}</p>
+                    <p class="text-[11px] text-on-surface-variant mt-1">${item.description}</p>
+                    <span class="inline-flex mt-3 items-center gap-1 rounded-full ${item.type === 'PDF' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'} px-2 py-0.5 text-[10px] font-bold uppercase">${item.tag}</span>
+                </li>
+            `).join("");
+        } catch (error) {
+            list.innerHTML = `<li class="text-sm font-medium text-error">Materyaller yüklenirken hata oluştu.</li>`;
+            console.error(error);
+        }
+    }
+
+    async function loadQuickQuestions() {
+        const list = document.getElementById("quickQuestionsList");
+        list.innerHTML = "<li class=\"text-sm font-medium text-primary\">Yükleniyor...</li>";
+
+        try {
+            const response = await fetch(`${backendUrl}/api/quick-questions`);
+            if (!response.ok) throw new Error("Hızlı sorular yüklenemedi");
+            const json = await response.json();
+            list.innerHTML = json.quickQuestions.map((item) => `
+                <li class="rounded-xl bg-white p-3 shadow-sm border border-slate-200/60">
+                    <p class="font-semibold text-primary">${item.text}</p>
+                </li>
+            `).join("");
+        } catch (error) {
+            list.innerHTML = `<li class="text-sm font-medium text-error">Hızlı sorular yüklenirken hata oluştu.</li>`;
+            console.error(error);
+        }
+    }
+
+    async function refreshData() {
+        await setBackendStatus();
+        await loadMaterials();
+        await loadQuickQuestions();
+    }
+
+    document.getElementById("refreshDataBtn").addEventListener("click", refreshData);
+    window.addEventListener("DOMContentLoaded", refreshData);
+</script>
+</body></html>
