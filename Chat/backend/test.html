@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Test</title>
+</head>
+<body>
+  <h1>Backend Test</h1>
+  <div id="status"></div>
+  
+  <script>
+    fetch('http://localhost:4001/api/status')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('status').innerHTML = '<h2>✓ Backend çalışıyor!</h2><pre>' + JSON.stringify(d, null, 2) + '</pre>';
+      })
+      .catch(e => {
+        document.getElementById('status').innerHTML = '<h2>✗ Hata: ' + e.message + '</h2>';
+      });
+  </script>
+</body>
+</html>

@@ -399,7 +399,7 @@
 <span class="material-symbols-outlined">chat_bubble</span>
 </button>
 <script>
-const apiBase = "http://localhost:4000/api";
+const apiBase = "http://localhost:4001/api";
 const statusBadge = document.getElementById("statusBadge");
 const chatHistory = document.getElementById("chatHistory");
 const chatInput = document.getElementById("chatInput");
@@ -443,10 +443,11 @@ async function loadMaterials() {
     const response = await fetch(`${apiBase}/materials`);
     const data = await response.json();
     materialsList.innerHTML = data.materials.map(item => `
-      <a href="${item.link}" target="_blank" class="block border border-surface-container-high rounded-3xl p-4 hover:border-secondary transition-colors">
+      <div class="block border border-surface-container-high rounded-3xl p-4 hover:border-secondary transition-colors">
         <h4 class="font-semibold text-primary">${item.title}</h4>
+        <p class="text-xs text-on-surface-variant mt-1">${item.type || item.tag}</p>
         <p class="text-sm text-on-surface-variant mt-2">${item.description}</p>
-      </a>
+      </div>
     `).join("");
   } catch (error) {
     materialsList.innerHTML = "<p class='text-sm text-error'>Kaynaklar yüklenemedi. Lütfen sayfayı yenileyin.</p>";
@@ -458,8 +459,10 @@ async function loadQuickQuestions() {
   try {
     const response = await fetch(`${apiBase}/quick-questions`);
     const data = await response.json();
-    quickQuestionsList.innerHTML = data.quickQuestions.map(item => `
-      <button type="button" data-question="${item.question}" class="w-full text-left rounded-3xl border border-surface-container-high px-4 py-3 text-sm font-medium hover:border-secondary hover:bg-secondary/5 transition-all">${item.question}</button>
+    quickQuestionsList.innerHTML = data.quickQuestions
+      .slice(0, 4)
+      .map(item => `
+      <button type="button" data-question="${item.text}" class="w-full text-left rounded-3xl border border-surface-container-high px-4 py-3 text-sm font-medium hover:border-secondary hover:bg-secondary/5 transition-all">${item.text}</button>
     `).join("");
     quickQuestionsList.querySelectorAll("button").forEach(button => {
       button.addEventListener("click", () => {
@@ -499,9 +502,28 @@ sendChatButton.addEventListener("click", sendMessage);
 chatInput.addEventListener("keydown", event => { if (event.key === "Enter") sendMessage(); });
 reloadDataBtn.addEventListener("click", () => { loadMaterials(); loadQuickQuestions(); });
 
-fetchStatus();
-loadMaterials();
-loadQuickQuestions();
-appendChatMessage("assistant", "Merhaba! Soru sormak için kutucuğa yazıp Gönder'e basabilirsiniz.");
+// Error handling
+window.addEventListener('error', (e) => {
+  console.error('Global error:', e.error);
+  updateStatus('hata: ' + e.error.message, 'bg-error/10 text-error');
+});
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('Sayfa yüklendi');
+  fetchStatus();
+  loadMaterials();
+  loadQuickQuestions();
+  appendChatMessage("assistant", "Merhaba! Soru sormak için kutucuğa yazıp Gönder'e basabilirsiniz.");
+});
+
+// If page is already loaded
+if (document.readyState === 'interactive' || document.readyState === 'complete') {
+  console.log('Sayfa zaten yüklü');
+  fetchStatus();
+  loadMaterials();
+  loadQuickQuestions();
+  appendChatMessage("assistant", "Merhaba! Soru sormak için kutucuğa yazıp Gönder'e basabilirsiniz.");
+}
 </script>
 </body></html>

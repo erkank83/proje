@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express");
 const cors = require("cors");
 const db = require("./database");
@@ -24,14 +25,19 @@ app.get("/api/status", (req, res) => {
   });
 });
 
-app.post("/api/chat", (req, res) => {
+app.post("/api/chat", async (req, res) => {
   const { message } = req.body;
   if (!message || typeof message !== "string") {
     return res.status(400).json({ error: "Geçerli bir 'message' alanı sağlayın." });
   }
 
-  const response = getChatResponse(message);
-  return res.json(response);
+  try {
+    const response = await getChatResponse(message);
+    return res.json(response);
+  } catch (error) {
+    console.error('Chat error:', error);
+    return res.status(500).json({ error: "Sohbet yanıtı alınırken hata oluştu." });
+  }
 });
 
 app.get("/api/materials", (req, res) => {
